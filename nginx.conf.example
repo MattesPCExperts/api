@@ -1,5 +1,5 @@
 # Nginx configuration for Chrome Extension API
-# Copy this to /etc/nginx/sites-available/chrome-extension-api
+# Copy this to /etc/nginx/sites-available/api
 # Replace YOUR_DOMAIN_OR_IP with your actual domain or IP address
 
 server {

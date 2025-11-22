@@ -43,7 +43,13 @@ const connectDB = async () => {
     console.log('PostgreSQL Connected Successfully');
     
     // Sync database models (creates tables if they don't exist)
-    await sequelize.sync({ alter: false });
+    // Use alter: true in development to update schema automatically
+    // In production, use migrations instead
+    const syncOptions = process.env.NODE_ENV === 'production' 
+      ? { alter: false }  // Don't auto-alter in production
+      : { alter: true };   // Auto-alter in development
+    
+    await sequelize.sync(syncOptions);
     console.log('Database models synchronized');
   } catch (error) {
     console.error('Database connection error:', error.message);

@@ -16,7 +16,7 @@ mkdir -p logs
 
 # Restart the application with PM2
 echo "🔄 Restarting application..."
-pm2 restart chrome-extension-api || pm2 start ecosystem.config.js --env production
+pm2 restart api || pm2 start ecosystem.config.js --env production
 
 # Show status
 echo "✅ Deployment complete!"
